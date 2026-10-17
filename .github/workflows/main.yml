@@ -1,4 +1,4 @@
-name: Build Android APK
+name: VibeTube APK Build
 
 on:
   push:
@@ -23,14 +23,18 @@ jobs:
     - name: Setup Android SDK
       uses: android-actions/setup-android@v3
 
+    - name: Accept Android SDK licenses
+      run: |
+        yes | sdkmanager --licenses || true
+
     - name: Make Gradle wrapper executable
       run: chmod +x ./gradlew
 
-    - name: Build APK (Release/Debug)
+    - name: Build APK
       run: ./gradlew assembleDebug
 
     - name: Upload APK artifact
       uses: actions/upload-artifact@v4
       with:
-        name: app-debug-apk
+        name: vibetube-debug-apk
         path: app/build/outputs/apk/debug/app-debug.apk
